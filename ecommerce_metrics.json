@@ -1,0 +1,129 @@
+{
+  "dataset": "Olist Brazilian E-Commerce (2016-09 — 2018-10, 8 relational tables)",
+  "funnel": {
+    "created": 99441,
+    "approved": 99281,
+    "shipped": 97658,
+    "delivered": 96478,
+    "cr_created_to_approved_pct": 99.84,
+    "cr_approved_to_shipped_pct": 98.37,
+    "cr_shipped_to_delivered_pct": 98.79,
+    "cr_end_to_end_pct": 97.02
+  },
+  "unit_economics": {
+    "delivered_orders": 96478,
+    "unique_customers": 93358,
+    "gmv_brl": 15422461.77,
+    "items_gmv_brl": 13221498.11,
+    "freight_brl": 2202965.54,
+    "freight_share_of_gmv_pct": 14.28,
+    "aov_brl": 159.85,
+    "arpu_brl": 165.2,
+    "orders_per_customer": 1.0334,
+    "repeat_buyers": 2801,
+    "repeat_purchase_rate_pct": 3.0,
+    "mature_cohort_customers": 55230,
+    "cohort_ltv_30d_brl": 160.41,
+    "cohort_ltv_180d_brl": 162.6,
+    "cohort_repeat_180d_pct": 3.11
+  },
+  "csat_sla": {
+    "reviewed_delivered_orders": 95824,
+    "overall_csat_4_5_pct": 78.93,
+    "overall_low_csat_1_2_pct": 12.81,
+    "overall_avg_score": 4.156,
+    "delayed_orders_cnt": 6381,
+    "delayed_orders_share_pct": 6.66,
+    "on_time_csat_pct": 82.66,
+    "delayed_csat_pct": 26.72,
+    "csat_drop_on_delay_pp": 55.94,
+    "on_time_low_csat_pct": 9.27,
+    "delayed_low_csat_pct": 62.4,
+    "delayed_share_of_all_low_csat_pct": 32.45,
+    "on_time_avg_score": 4.29,
+    "delayed_avg_score": 2.271,
+    "z_stat_csat": 105.86,
+    "p_value_csat": 0.0,
+    "mann_whitney_p": 0.0,
+    "delay_buckets": [
+      {
+        "delay_bucket": "Раньше ≥7 дн",
+        "orders": 75744,
+        "csat_pct": 83.42,
+        "low_csat_pct": 9.0,
+        "avg_score": 4.31
+      },
+      {
+        "delay_bucket": "В срок (-6..0 дн)",
+        "orders": 13699,
+        "csat_pct": 78.43,
+        "low_csat_pct": 10.77,
+        "avg_score": 4.17
+      },
+      {
+        "delay_bucket": "Опоздание 1–3 дн",
+        "orders": 1852,
+        "csat_pct": 53.19,
+        "low_csat_pct": 32.13,
+        "avg_score": 3.29
+      },
+      {
+        "delay_bucket": "Опоздание 4–7 дн",
+        "orders": 1748,
+        "csat_pct": 22.54,
+        "low_csat_pct": 67.62,
+        "avg_score": 2.1
+      },
+      {
+        "delay_bucket": "Опоздание 8–14 дн",
+        "orders": 1446,
+        "csat_pct": 11.0,
+        "low_csat_pct": 80.15,
+        "avg_score": 1.67
+      },
+      {
+        "delay_bucket": "Опоздание >14 дн",
+        "orders": 1335,
+        "csat_pct": 12.51,
+        "low_csat_pct": 78.35,
+        "avg_score": 1.72
+      }
+    ]
+  },
+  "low_csat_ml": {
+    "train_orders": 56465,
+    "val_orders": 14117,
+    "test_orders": 25242,
+    "train_low_csat_rate_pct": 13.81,
+    "test_low_csat_rate_pct": 10.0,
+    "delay_gt_0_rule": {
+      "precision": 0.4675,
+      "recall": 0.2024,
+      "f1": 0.2825,
+      "targeted_share_pct": 4.33
+    },
+    "logistic_regression": {
+      "roc_auc": 0.6851,
+      "pr_auc": 0.2584
+    },
+    "lightgbm": {
+      "best_iteration": 154,
+      "roc_auc": 0.6993,
+      "pr_auc": 0.3176,
+      "default_thr_050": {
+        "threshold": 0.5,
+        "precision": 0.6369,
+        "recall": 0.1723,
+        "f1": 0.2712,
+        "targeted_share_pct": 2.71
+      },
+      "optimal_thr": {
+        "threshold": 0.23,
+        "precision": 0.3997,
+        "recall": 0.3022,
+        "f1": 0.3442,
+        "targeted_share_pct": 7.56
+      }
+    }
+  }
+}
